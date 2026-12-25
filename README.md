@@ -1,12 +1,37 @@
 # leakfree
 
-Point-in-time features, a measurement of what each way of getting them wrong costs, and a
-detector for leaks in feature code.
+**How much does each way of getting a feature wrong inflate your offline metric?** Point-in-time
+features with a batch and an online engine, a study of leakage on MovieLens-1M (predict
+`rating >= 4`, split by time), and a detector for leaks in feature code.
+
+<!-- results:headline -->
+- **A whole-table aggregate inflates AUC by 0.070 to 0.090** (boosted trees, logistic regression).
+- **The exact mistake matters:** inflation runs from 0.0006 (a fitted smoothing prior) to 0.50 (leave-one-out, perfect offline and chance in production).
+- **No look-ahead needed:** a daily refresh or late labels inflate it by 0.028 to 0.042.
+- **A perturbation detector** flagged 13 of 14 planted leaks and 0 of 7 correct features (same author wrote both).
+<!-- /results:headline -->
+
+![AUC inflation by leakage scenario, for logistic regression and boosted trees](docs/inflation.svg)
+
+```mermaid
+flowchart LR
+    F["Feature declarations<br/>catalog.py"] --> B["Batch engine<br/>compute"]
+    F --> O["Online store<br/>OnlineStore"]
+    E[("Time-ordered events")] --> B
+    E --> O
+    B <-. "parity tests" .-> O
+    B --> X["Experiments<br/>offline, production, trained correctly"]
+    X --> R["results/*.json"]
+    R --> T["Tables and figure<br/>report.py"]
+    U["Any feature function"] --> D["Leak detector<br/>detector.py"]
+```
+
+[Findings](#findings) · [Use it](#use-it) · [Run it](#run-it) · [Full report](REPORT.md) ·
+[Open questions](RESEARCH.md)
 
 A feature such as "share of good ratings this movie has so far" is easy to compute wrongly in a
 batch job: include the row itself, join a whole day's partition, aggregate the full table. The
-offline score goes up, or sometimes down, and production does something else. This repository
-measures that on MovieLens-1M (predict `rating >= 4`, split at a point in time).
+offline score goes up, or sometimes down, and production does something else.
 
 ## Findings
 
@@ -94,13 +119,15 @@ techniques here is claimed to be new.
 Declare a feature once; compute it over a table or serve it one request at a time:
 
 ```python
+import pandas as pd
 from leakfree.features import DAY, Feature, OnlineStore, compute
 
 features = [
     Feature("item_good_rate", ("item",), "mean", value="label", prior=0.5, prior_weight=5),
-    Feature("user_ratings_7d", ("user",), "count", window=7 * DAY),
+    Feature("user_ratings_7d", ("user",), "count", window=7 * DAY),   # counts are log1p
 ]
 # events: a time-ordered frame with integer ts, user, item and label columns
+events = pd.DataFrame({"ts": [10, 20, 30], "user": [1, 1, 2], "item": [2, 2, 2], "label": [1, 0, 1]})
 table = compute(features, events)          # each row sees only earlier events
 
 store = OnlineStore(features)
@@ -158,7 +185,8 @@ of run time.
 | `leakfree/detector.py`, `planted.py` | the detector and its ground-truth cases |
 | `leakfree/experiment.py`, `configs/` | config-driven experiments |
 | `leakfree/stats.py` | user-clustered paired bootstrap |
-| `results/` | committed results; every table above is generated from them |
+| `leakfree/report.py`, `docs/` | writes the tables and the figure |
+| `results/` | committed results; the headline bullets, figure and tables are generated from them |
 
 To continue the work, start with [RESEARCH.md](RESEARCH.md): extension points, open questions and
 how to run each.

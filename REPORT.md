@@ -263,7 +263,7 @@ code access, but:
 <!-- results:auc_baseline -->
 The best correct column alone reaches AUC 0.656. A threshold placed exactly there, which already needs to know which columns are correct, catches 11 of 14 planted leaks.
 <!-- /results:auc_baseline -->
-Several of those clear the line by less than 0.01. "Time to the next event" looks like noise on
+Two of those clear the line by less than 0.01. "Time to the next event" looks like noise on
 its own, and the label-delay case is numerically the same column as a correct one: only the
 serving rule makes it a leak.
 

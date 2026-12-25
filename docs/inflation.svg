@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" width="760" height="514" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" fill="#0b0b0b" role="img" aria-label="AUC inflation by leakage scenario and model">
+<rect width="760" height="514" rx="8" fill="#fcfcfb"/>
+<text x="16" y="28" font-size="15" font-weight="600">How much each mistake inflates offline AUC (MovieLens-1M)</text>
+<rect x="16" y="44" width="10" height="10" rx="2" fill="#2a78d6"/><text x="32" y="53">Logistic</text>
+<rect x="126" y="44" width="10" height="10" rx="2" fill="#eb6834"/><text x="142" y="53">Boosted trees</text>
+<line x1="229.0" y1="96" x2="229.0" y2="464" stroke="#e4e3df"/>
+<text x="229.0" y="480" text-anchor="middle" fill="#52514e">-0.1</text>
+<line x1="307.0" y1="96" x2="307.0" y2="464" stroke="#52514e"/>
+<text x="307.0" y="480" text-anchor="middle" fill="#52514e">0</text>
+<line x1="385.0" y1="96" x2="385.0" y2="464" stroke="#e4e3df"/>
+<text x="385.0" y="480" text-anchor="middle" fill="#52514e">+0.1</text>
+<line x1="463.0" y1="96" x2="463.0" y2="464" stroke="#e4e3df"/>
+<text x="463.0" y="480" text-anchor="middle" fill="#52514e">+0.2</text>
+<line x1="541.0" y1="96" x2="541.0" y2="464" stroke="#e4e3df"/>
+<text x="541.0" y="480" text-anchor="middle" fill="#52514e">+0.3</text>
+<line x1="619.0" y1="96" x2="619.0" y2="464" stroke="#e4e3df"/>
+<text x="619.0" y="480" text-anchor="middle" fill="#52514e">+0.4</text>
+<line x1="697.0" y1="96" x2="697.0" y2="464" stroke="#e4e3df"/>
+<text x="697.0" y="480" text-anchor="middle" fill="#52514e">+0.5</text>
+<text x="16" y="88" font-weight="600">Look-ahead leaks</text>
+<text x="178" y="115" text-anchor="end" fill="#52514e">leave_one_out</text>
+<path class="bar" fill="#2a78d6" d="M307.0,101h385.9q4.0,0 4.0,4v2q0,4 -4.0,4h-385.9z"/>
+<text x="702.9" y="110" font-size="11" text-anchor="start">+0.500</text>
+<path class="bar" fill="#eb6834" d="M307.0,113h371.3q4.0,0 4.0,4v2q0,4 -4.0,4h-371.3z"/>
+<text x="688.3" y="122" font-size="11" text-anchor="start">+0.481</text>
+<text x="178" y="145" text-anchor="end" fill="#52514e">own_row_and_ties</text>
+<path class="bar" fill="#2a78d6" d="M307.0,131h125.0q4.0,0 4.0,4v2q0,4 -4.0,4h-125.0z"/>
+<path class="bar" fill="#eb6834" d="M307.0,143h156.7q4.0,0 4.0,4v2q0,4 -4.0,4h-156.7z"/>
+<text x="178" y="175" text-anchor="end" fill="#52514e">same_day</text>
+<path class="bar" fill="#2a78d6" d="M307.0,161h78.0q4.0,0 4.0,4v2q0,4 -4.0,4h-78.0z"/>
+<path class="bar" fill="#eb6834" d="M307.0,173h104.0q4.0,0 4.0,4v2q0,4 -4.0,4h-104.0z"/>
+<text x="178" y="205" text-anchor="end" fill="#52514e">full_table</text>
+<path class="bar" fill="#2a78d6" d="M307.0,191h66.4q4.0,0 4.0,4v2q0,4 -4.0,4h-66.4z"/>
+<text x="383.4" y="200" font-size="11" text-anchor="start">+0.090</text>
+<path class="bar" fill="#eb6834" d="M307.0,203h50.3q4.0,0 4.0,4v2q0,4 -4.0,4h-50.3z"/>
+<text x="367.3" y="212" font-size="11" text-anchor="start">+0.070</text>
+<text x="178" y="235" text-anchor="end" fill="#52514e">same_day_no_self</text>
+<path class="bar" fill="#2a78d6" d="M307.0,221h4.5q4.0,0 4.0,4v2q0,4 -4.0,4h-4.5z"/>
+<path class="bar" fill="#eb6834" d="M307.0,233h11.7q4.0,0 4.0,4v2q0,4 -4.0,4h-11.7z"/>
+<text x="178" y="265" text-anchor="end" fill="#52514e">ties_only</text>
+<path class="bar" fill="#2a78d6" d="M307.0,251h0.3q4.0,0 4.0,4v2q0,4 -4.0,4h-0.3z"/>
+<path class="bar" fill="#eb6834" d="M307.0,263h0.3q4.0,0 4.0,4v2q0,4 -4.0,4h-0.3z"/>
+<text x="178" y="295" text-anchor="end" fill="#52514e">fitted_prior</text>
+<path class="bar" fill="#2a78d6" d="M307.0,281h0.0q1.0,0 1.0,4v2q0,4 -1.0,4h-0.0z"/>
+<path class="bar" fill="#eb6834" d="M307.0,293h0.0q1.0,0 1.0,4v2q0,4 -1.0,4h-0.0z"/>
+<text x="178" y="325" text-anchor="end" fill="#52514e">train_snapshot</text>
+<path class="bar" fill="#2a78d6" d="M307.0,311h-85.7q-4.0,0 -4.0,4v2q0,4 4.0,4h85.7z"/>
+<text x="211.3" y="320" font-size="11" text-anchor="end">-0.115</text>
+<path class="bar" fill="#eb6834" d="M307.0,323h-37.4q-4.0,0 -4.0,4v2q0,4 4.0,4h37.4z"/>
+<text x="259.6" y="332" font-size="11" text-anchor="end">-0.053</text>
+<text x="16" y="360" font-weight="600">No look-ahead: stale store, late labels</text>
+<text x="178" y="387" text-anchor="end" fill="#52514e">label_delay_7d</text>
+<path class="bar" fill="#2a78d6" d="M307.0,373h22.5q4.0,0 4.0,4v2q0,4 -4.0,4h-22.5z"/>
+<path class="bar" fill="#eb6834" d="M307.0,385h29.1q4.0,0 4.0,4v2q0,4 -4.0,4h-29.1z"/>
+<text x="178" y="417" text-anchor="end" fill="#52514e">label_delay_1d</text>
+<path class="bar" fill="#2a78d6" d="M307.0,403h20.1q4.0,0 4.0,4v2q0,4 -4.0,4h-20.1z"/>
+<path class="bar" fill="#eb6834" d="M307.0,415h25.7q4.0,0 4.0,4v2q0,4 -4.0,4h-25.7z"/>
+<text x="178" y="447" text-anchor="end" fill="#52514e">daily_refresh</text>
+<path class="bar" fill="#2a78d6" d="M307.0,433h18.1q4.0,0 4.0,4v2q0,4 -4.0,4h-18.1z"/>
+<path class="bar" fill="#eb6834" d="M307.0,445h23.5q4.0,0 4.0,4v2q0,4 -4.0,4h-23.5z"/>
+<text x="463" y="500" text-anchor="middle" fill="#52514e">offline AUC minus production AUC</text>
+</svg>
