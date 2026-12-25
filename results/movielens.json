@@ -1,0 +1,25 @@
+{
+ "dataset": "MovieLens-1M",
+ "train_rows": 800167,
+ "test_rows": 200042,
+ "models": {
+  "logistic": {
+   "auc_leaky_offline": 0.7927025045646895,
+   "auc_leaky_in_production": 0.7778879808795932,
+   "auc_point_in_time": 0.780468297212972,
+   "inflation_ci95": [
+    0.014153563206092326,
+    0.015512577761419039
+   ]
+  },
+  "boosted_trees": {
+   "auc_leaky_offline": 0.7938335897051638,
+   "auc_leaky_in_production": 0.7796175109044557,
+   "auc_point_in_time": 0.7812930799650875,
+   "inflation_ci95": [
+    0.0135426185775403,
+    0.015054438632905412
+   ]
+  }
+ }
+}
