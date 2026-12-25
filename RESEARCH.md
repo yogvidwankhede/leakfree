@@ -68,6 +68,9 @@ for low, high in zip((0, 3, 5, 7), (3, 5, 7, 99)):  # log1p of earlier ratings o
           WeightedAUC(y, saved["offline"][m])() - WeightedAUC(y, saved["production"][m])())
 ```
 Put a user-clustered interval on each slice with `stats.bootstrap` before believing it.
+One run of this snippet put the largest inflation on movies with the least history, but the
+pattern was not monotone (the most-rated movies came second). That is a point estimate with no
+interval: a lead to test, not a finding.
 
 ### 3. Can training be made robust to stale features?
 The `cost` column shows what a model trained on fresh values loses when served stale ones, and
