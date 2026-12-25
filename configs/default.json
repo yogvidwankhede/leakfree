@@ -1,0 +1,14 @@
+{
+  "data": {"name": "movielens"},
+  "seed": 0,
+  "train_fraction": 0.8,
+  "n_boot": 1000,
+  "models": {
+    "logistic": {"type": "logistic", "params": {"max_iter": 1000}},
+    "boosted_trees": {"type": "hist_gradient_boosting", "params": {"max_iter": 200}}
+  },
+  "jobs": ["leakage", "families", "rolling"],
+  "rolling": {"fractions": [0.4, 0.5, 0.6, 0.7, 0.8, 0.9], "width": 0.1},
+  "out": "results",
+  "predictions_dir": "runs/default"
+}

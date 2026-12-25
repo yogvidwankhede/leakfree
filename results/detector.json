@@ -1,0 +1,402 @@
+{
+ "dataset": "MovieLens-1M",
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.10.0",
+  "machine": "arm64"
+ },
+ "planted": {
+  "cases": [
+   {
+    "name": "full-table target mean",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "same_time",
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.6874176090804636
+   },
+   {
+    "name": "leave-one-out over the whole table",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.6933470010532576
+   },
+   {
+    "name": "cumsum without shift",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "same_time"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.7131146056246179
+   },
+   {
+    "name": "shift by row, not by time",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "same_time"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.6623188921980763
+   },
+   {
+    "name": "same-day bucket join",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.9416527577858245
+   },
+   {
+    "name": "centered rolling window",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.8058167300634276
+   },
+   {
+    "name": "total popularity (no labels)",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.6284323671817065
+   },
+   {
+    "name": "smoothing prior fitted on all rows",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "same_time",
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.661259586375578
+   },
+   {
+    "name": "training-period snapshot",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "future"
+    ],
+    "first_probe": 2,
+    "univariate_auc": 0.782711401370362
+   },
+   {
+    "name": "time to the next event",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "same_time",
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.5001362760280315
+   },
+   {
+    "name": "cold start backfilled from the future",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label",
+     "future"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.6922458878958
+   },
+   {
+    "name": "own label on 10% of rows",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "own_label"
+    ],
+    "first_probe": 11,
+    "univariate_auc": 0.6723320238351498
+   },
+   {
+    "name": "label used before its one-day delay",
+    "leak": true,
+    "expected_detectable": true,
+    "flagged": true,
+    "probes_that_moved": [
+     "same_time"
+    ],
+    "first_probe": 1,
+    "univariate_auc": 0.6559016597399977
+   },
+   {
+    "name": "lookup table built outside the function",
+    "leak": true,
+    "expected_detectable": false,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.7977876598940923
+   },
+   {
+    "name": "past user mean",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.6559016597399977
+   },
+   {
+    "name": "past item count",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.5970435402418661
+   },
+   {
+    "name": "left closed time window",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.652609571389186
+   },
+   {
+    "name": "previous day bucket",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.5902083769823393
+   },
+   {
+    "name": "account age",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.551998636506615
+   },
+   {
+    "name": "seconds since last",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.5370964038147065
+   },
+   {
+    "name": "request hour",
+    "leak": false,
+    "expected_detectable": true,
+    "flagged": false,
+    "probes_that_moved": [],
+    "first_probe": null,
+    "univariate_auc": 0.5048679173820675
+   }
+  ],
+  "rows": 20000,
+  "probes": 50,
+  "summary": {
+   "leaks": 14,
+   "detected": 13,
+   "clean": 7,
+   "false_positives": 0,
+   "highest_clean_univariate_auc": 0.6559016597399977,
+   "leaks_above_it": 11
+  }
+ },
+ "power": [
+  {
+   "fraction": 0.1,
+   "leaking_rows": 0.1,
+   "seeds": 30,
+   "k": [
+    1,
+    3,
+    10,
+    30,
+    100,
+    200
+   ],
+   "detected": [
+    0.06666666666666667,
+    0.36666666666666664,
+    0.7333333333333333,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "theory": [
+    0.09999999999999998,
+    0.2709999999999999,
+    0.6513215599,
+    0.9576088417247838,
+    0.9999734386011124,
+    0.9999999992944921
+   ]
+  },
+  {
+   "fraction": 0.03,
+   "leaking_rows": 0.03,
+   "seeds": 30,
+   "k": [
+    1,
+    3,
+    10,
+    30,
+    100,
+    200
+   ],
+   "detected": [
+    0.0,
+    0.06666666666666667,
+    0.3,
+    0.5666666666666667,
+    1.0,
+    1.0
+   ],
+   "theory": [
+    0.030000000000000027,
+    0.08732700000000004,
+    0.2625758731050719,
+    0.5989929314568425,
+    0.9524474920745943,
+    0.9977387589900042
+   ]
+  },
+  {
+   "fraction": 0.01,
+   "leaking_rows": 0.01,
+   "seeds": 30,
+   "k": [
+    1,
+    3,
+    10,
+    30,
+    100,
+    200
+   ],
+   "detected": [
+    0.0,
+    0.03333333333333333,
+    0.16666666666666666,
+    0.3,
+    0.6666666666666666,
+    0.9
+   ],
+   "theory": [
+    0.010000000000000009,
+    0.029700999999999977,
+    0.09561792499119559,
+    0.2602996266117198,
+    0.6339676587267709,
+    0.8660203251420383
+   ]
+  }
+ ],
+ "model_features": {
+  "point_in_time": {
+   "columns": 23,
+   "flagged": 0
+  },
+  "own_row_and_ties": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 15
+  },
+  "ties_only": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 11
+  },
+  "same_day": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 21
+  },
+  "same_day_no_self": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 22
+  },
+  "full_table": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 21
+  },
+  "leave_one_out": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 22
+  },
+  "train_snapshot": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 21
+  },
+  "fitted_prior": {
+   "columns": 23,
+   "check": "perturbation",
+   "flagged": 12
+  },
+  "daily_refresh": {
+   "columns": 23,
+   "check": "replay",
+   "flagged": 23,
+   "mean_share_of_rows_differing": 0.6830239130434783
+  },
+  "label_delay_1d": {
+   "columns": 23,
+   "check": "replay",
+   "flagged": 23,
+   "mean_share_of_rows_differing": 0.7728891304347826
+  },
+  "label_delay_7d": {
+   "columns": 23,
+   "check": "replay",
+   "flagged": 23,
+   "mean_share_of_rows_differing": 0.8769869565217391
+  }
+ }
+}
