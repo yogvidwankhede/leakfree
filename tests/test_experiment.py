@@ -29,6 +29,17 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual({"full_table", "hour_late"}, set(out["scenarios"]))
 
 
+class ShippedConfigTests(unittest.TestCase):
+    def test_every_config_in_the_repository_is_valid(self):
+        paths = sorted((Path(__file__).resolve().parents[1] / "configs").glob("*.json"))
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(config=path.name):
+                cfg = config.load(path)
+                self.assertTrue(config.scenarios_of(cfg, cutoff=0, label_rate=0.5))
+                self.assertTrue(config.features_of(cfg))
+
+
 class ExperimentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -1,0 +1,147 @@
+{
+ "dataset": "MovieLens-1M",
+ "rows": 1000209,
+ "n_boot": 1000,
+ "config": {
+  "data": {
+   "name": "movielens"
+  },
+  "seed": 0,
+  "train_fraction": 0.8,
+  "n_boot": 1000,
+  "models": {
+   "logistic": {
+    "type": "logistic",
+    "params": {
+     "max_iter": 1000
+    }
+   },
+   "boosted_trees": {
+    "type": "hist_gradient_boosting",
+    "params": {
+     "max_iter": 200
+    }
+   }
+  },
+  "jobs": [
+   "leakage",
+   "families",
+   "rolling"
+  ],
+  "scenarios": null,
+  "feature_families": null,
+  "rolling": {
+   "fractions": [
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "width": 0.1
+  },
+  "out": "results",
+  "predictions_dir": "runs/default"
+ },
+ "commit": "527c17b",
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.10.0",
+  "machine": "arm64"
+ },
+ "results": [
+  {
+   "train_fraction": 0.4,
+   "train_rows": 400083,
+   "test_rows": 100017,
+   "logistic": {
+    "offline": 0.8253650375747574,
+    "production": 0.722185090042773,
+    "fixed": 0.7848475771559604
+   },
+   "boosted_trees": {
+    "offline": 0.8352917557764542,
+    "production": 0.7581823074244588,
+    "fixed": 0.785698585016662
+   }
+  },
+  {
+   "train_fraction": 0.5,
+   "train_rows": 500100,
+   "test_rows": 100024,
+   "logistic": {
+    "offline": 0.8242480237438317,
+    "production": 0.7257527222582506,
+    "fixed": 0.7756367117424463
+   },
+   "boosted_trees": {
+    "offline": 0.8351875475002002,
+    "production": 0.7435684244358409,
+    "fixed": 0.7782541409195141
+   }
+  },
+  {
+   "train_fraction": 0.6,
+   "train_rows": 600124,
+   "test_rows": 100020,
+   "logistic": {
+    "offline": 0.8276056576907946,
+    "production": 0.7446662685543102,
+    "fixed": 0.7879303093692964
+   },
+   "boosted_trees": {
+    "offline": 0.8376370933447796,
+    "production": 0.7570975127810643,
+    "fixed": 0.7889747176129444
+   }
+  },
+  {
+   "train_fraction": 0.7,
+   "train_rows": 700144,
+   "test_rows": 100020,
+   "logistic": {
+    "offline": 0.8327553926902644,
+    "production": 0.7624484358240279,
+    "fixed": 0.7985708394916974
+   },
+   "boosted_trees": {
+    "offline": 0.8426943275001826,
+    "production": 0.7725966501489969,
+    "fixed": 0.801161748703834
+   }
+  },
+  {
+   "train_fraction": 0.8,
+   "train_rows": 800164,
+   "test_rows": 100024,
+   "logistic": {
+    "offline": 0.8334227654883386,
+    "production": 0.7608522033377382,
+    "fixed": 0.7938669824055281
+   },
+   "boosted_trees": {
+    "offline": 0.8443903876509138,
+    "production": 0.7680930161511439,
+    "fixed": 0.795984558375905
+   }
+  },
+  {
+   "train_fraction": 0.9,
+   "train_rows": 900188,
+   "test_rows": 100021,
+   "logistic": {
+    "offline": 0.8333182071967967,
+    "production": 0.7272545729742319,
+    "fixed": 0.7973860362360827
+   },
+   "boosted_trees": {
+    "offline": 0.8424836680323643,
+    "production": 0.7789796167414851,
+    "fixed": 0.7964480792173212
+   }
+  }
+ ]
+}

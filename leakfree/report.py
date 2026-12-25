@@ -116,8 +116,9 @@ def tables(results):
           ", ".join(f"`{p}`" for p in c["probes_that_moved"]) or "none",
           c["first_probe"] or "", _n(c["univariate_auc"], 3)] for c in det["planted"]["cases"]])
     out["auc_baseline"] = (
-        f"The best correct column alone reaches AUC {_n(s['highest_clean_univariate_auc'], 3)}; "
-        f"only {s['leaks_above_it']} of {s['leaks']} planted leaks score higher.")
+        f"The best correct column alone reaches AUC {_n(s['highest_clean_univariate_auc'], 3)}. "
+        f"A threshold placed exactly there, which already needs to know which columns are correct, "
+        f"catches {s['leaks_above_it']} of {s['leaks']} planted leaks.")
     out["power"] = _table(
         ["Share of rows that leak", "Probes k", "Found within k (measured)", "1-(1-p)^k"],
         [[f"{c['leaking_rows']:.1%}", k, f"{d:.0%}", f"{t:.0%}"] for c in det["power"]

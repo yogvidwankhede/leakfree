@@ -1,0 +1,83 @@
+{
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.10.0",
+  "machine": "arm64",
+  "platform": "macOS-27.2.1"
+ },
+ "note": "single process, best of 3 offline; the machine was shared with other jobs",
+ "offline": [
+  {
+   "rows": 100000,
+   "engine": {
+    "seconds": 0.041023416999451,
+    "rows_per_second": 2437632.145594753
+   },
+   "pandas_baseline": {
+    "seconds": 0.04901541700019152,
+    "rows_per_second": 2040174.4210318413
+   },
+   "pandas_baseline_agrees": true,
+   "engine_all_8_features": {
+    "seconds": 0.07305937499950232,
+    "rows_per_second": 1368749.7326753917
+   }
+  },
+  {
+   "rows": 1000000,
+   "engine": {
+    "seconds": 0.5349828329999582,
+    "rows_per_second": 1869218.857720016
+   },
+   "pandas_baseline": {
+    "seconds": 0.49880291699992085,
+    "rows_per_second": 2004799.823574726
+   },
+   "pandas_baseline_agrees": true,
+   "engine_all_8_features": {
+    "seconds": 0.9429857920003997,
+    "rows_per_second": 1060461.3648299552
+   }
+  },
+  {
+   "rows": 10000000,
+   "engine": {
+    "seconds": 9.539347625001028,
+    "rows_per_second": 1048289.7146752132
+   },
+   "pandas_baseline": {
+    "seconds": 10.220442040999842,
+    "rows_per_second": 978431.2615720996
+   },
+   "pandas_baseline_agrees": true,
+   "engine_all_8_features": {
+    "seconds": 16.485009624999293,
+    "rows_per_second": 606611.7174014346
+   }
+  }
+ ],
+ "online": [
+  {
+   "events": 100000,
+   "keys": 2400,
+   "events_per_second": 81205.40214027284,
+   "get_p50_us": 8.708,
+   "get_p99_us": 10.25,
+   "rows_compared": 20000,
+   "max_offline_online_mismatch": 0.0,
+   "state_bytes": 5675064
+  },
+  {
+   "events": 1000000,
+   "keys": 24000,
+   "events_per_second": 71196.52817181857,
+   "get_p50_us": 9.542,
+   "get_p99_us": 12.083,
+   "rows_compared": 20000,
+   "max_offline_online_mismatch": 0.0,
+   "state_bytes": 54960632
+  }
+ ]
+}
