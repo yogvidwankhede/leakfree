@@ -1,0 +1,6 @@
+{
+  "data": {"name": "synthetic", "events": 5000, "seed": 0},
+  "n_boot": 20,
+  "out": "runs/smoke",
+  "predictions_dir": "runs/smoke/predictions"
+}

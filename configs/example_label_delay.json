@@ -1,0 +1,13 @@
+{
+  "data": {"name": "movielens"},
+  "models": {"logistic": {"type": "logistic", "params": {"max_iter": 1000}}},
+  "jobs": ["leakage"],
+  "scenarios": [
+    {"name": "delay_1h", "serving": {"delay": 3600}},
+    {"name": "delay_6h", "serving": {"delay": 21600}},
+    {"name": "delay_1d", "serving": {"delay": 86400}},
+    {"name": "refresh_hourly", "serving": {"snapshot": 3600}}
+  ],
+  "out": "runs/label_delay",
+  "predictions_dir": "runs/label_delay/predictions"
+}
