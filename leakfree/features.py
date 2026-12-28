@@ -5,7 +5,9 @@ A `Feature` says *what* to aggregate. `compute` answers it for a whole table at 
 
 The rule both follow: a feature read at time t sees events with ts < t - delay, so events
 that share a timestamp never see each other. With `snapshot=s` the store is refreshed only
-every s seconds, so the bound is rounded down to a multiple of s. Time is integer seconds.
+every s seconds, so the bound is rounded down to a multiple of s. A window is still measured
+back from t, so one no longer than the delay holds nothing. Time is integer seconds and
+averaged values must be finite.
 """
 from collections import deque
 from dataclasses import dataclass
@@ -55,6 +57,13 @@ class Feature:
             raise ValueError(f"{self.name}: {self.agg} needs half_life")
         if self.agg == "last_n_mean" and not self.n:
             raise ValueError(f"{self.name}: last_n_mean needs n")
+        for setting in ("window", "half_life", "n", "snapshot"):
+            if getattr(self, setting) is not None and getattr(self, setting) <= 0:
+                raise ValueError(f"{self.name}: {setting} must be positive")
+        if self.delay < 0:
+            raise ValueError(f"{self.name}: a negative delay would read the future")
+        if self.half_life and not self.agg.startswith("decayed"):
+            raise ValueError(f"{self.name}: half_life applies to decayed_* only")
         if self.window and self.agg not in ("count", "mean"):
             raise ValueError(f"{self.name}: window applies to count and mean only")
         if self.explode and self.explode not in self.key:
@@ -97,6 +106,11 @@ class Visibility:
 
 
 POINT_IN_TIME = Visibility()
+
+
+def _require_finite(value, column):
+    if not np.isfinite(value).all():
+        raise ValueError(f"column {column!r} has missing or infinite values")
 
 
 def _require_integer_time(frame):
@@ -150,6 +164,7 @@ def _asof(f, ev, qu, visibility):
     order = np.lexsort((ev_ts, ev_code))  # stable: ties keep table order
     code, ts = ev_code[order], ev_ts[order]
     value = ev[f.value].to_numpy(float)[order]
+    _require_finite(value, f.value)  # a running sum would carry it into every later key
     composite = code * span + (ts - t0)
 
     def position(bound):
@@ -305,8 +320,17 @@ class OnlineStore:
             state = self._states[i][key] = _State(self.features[i])
         return state
 
+    @staticmethod
+    def _time(row):
+        ts = row["ts"]
+        if isinstance(ts, (float, np.floating)):
+            raise TypeError("ts must be an integer number of seconds")
+        return int(ts)
+
     def ingest(self, event):
-        ts = int(event["ts"])
+        ts = self._time(event)
+        for f in self.features:  # before any state changes, so a bad event is not half ingested
+            _require_finite(float(event[f.value]), f.value)
         for i, f in enumerate(self.features):
             for key in self._keys(f, event):
                 state = self._state(i, key)
@@ -316,7 +340,7 @@ class OnlineStore:
                 state.pending.append((ts, float(event[f.value])))
 
     def get(self, request):
-        t = int(request["ts"])
+        t = self._time(request)
         out = {}
         for i, f in enumerate(self.features):
             values = []
