@@ -41,6 +41,39 @@ class OfflineTests(unittest.TestCase):
             Feature("x", ("user",), "decayed_count")  # needs half_life
 
 
+class UnsafeInputTests(unittest.TestCase):
+    """Settings and values that would quietly break point-in-time or offline/online parity."""
+
+    def test_rejects_settings_that_read_the_future_or_split_the_engines(self):
+        bad = [
+            dict(agg="count", delay=-60),  # would see events after the read
+            dict(agg="count", window=0), dict(agg="count", window=-5),
+            dict(agg="count", snapshot=0), dict(agg="count", snapshot=-60),
+            dict(agg="last_n_mean", n=-1),
+            dict(agg="decayed_mean", half_life=-60),
+            dict(agg="mean", half_life=60),  # the online store would decay it, compute would not
+        ]
+        for settings in bad:
+            with self.subTest(**settings), self.assertRaises(ValueError):
+                Feature("x", ("user",), **settings)
+
+    def test_rejects_a_missing_value_in_both_engines(self):
+        # one missing value used to turn every later key's offline mean into NaN
+        events = pd.DataFrame({"user": [1, 2], "ts": [0, 10], "label": [np.nan, 1.0]})
+        feature = Feature("m", ("user",), "mean")
+        with self.assertRaises(ValueError):
+            compute([feature], events)
+        with self.assertRaises(ValueError):
+            OnlineStore([feature]).ingest(events.to_dict("records")[0])
+
+    def test_online_store_rejects_fractional_time_like_compute(self):
+        store = OnlineStore([Feature("u", ("user",), "count")])
+        with self.assertRaises(TypeError):
+            store.ingest({"user": 1, "ts": 5.5, "label": 1})
+        with self.assertRaises(TypeError):
+            store.get({"user": 1, "ts": 5.5})
+
+
 class LeakyVisibilityTests(unittest.TestCase):
     """The leaks measured in the experiments must be exactly the leaks they are named after."""
 
