@@ -69,6 +69,15 @@ def tables(results):
               "Inflation (95% CI)", "Cost in production (95% CI)"]
     out["leaks"] = _table(header, _scenario_rows(data_leak, LEAKS, metrics))
     out["pipeline"] = _table(header, _scenario_rows(data_leak, PIPELINE, metrics))
+    reduced = load("short_memory/leakage")["results"]["scenarios"]
+    out["short_memory"] = _table(
+        ["Scenario", "Model", "Inflation, all features", "Inflation without them (95% CI)",
+         "Cost without them (95% CI)"],
+        [
+            [f"`{name}`", MODEL_NAMES[model], _d(data_leak["scenarios"][name][model]["inflation"]),
+             f"{_d(reduced[name][model]['inflation'])} {_ci(reduced[name][model]['inflation_ci'])}",
+             f"{_d(reduced[name][model]['cost'])} {_ci(reduced[name][model]['cost_ci'])}"]
+            for name in PIPELINE for model in MODEL_NAMES])
     out["other_metrics"] = _table(
         ["Scenario", "Model", "Log loss offline", "Log loss production", "Log loss correct",
          "Per-user AUC offline", "Per-user AUC production", "Per-user AUC correct"],

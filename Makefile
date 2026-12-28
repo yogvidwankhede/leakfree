@@ -31,4 +31,5 @@ report:          ## rewrite the tables in README.md and REPORT.md from results/
 
 reproduce: data  ## everything in README.md and REPORT.md, from scratch
 	$(MAKE) study CONFIG=configs/default.json
+	$(MAKE) study CONFIG=configs/sensitivity_short_memory.json
 	$(MAKE) detector bench report test
