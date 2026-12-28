@@ -197,3 +197,14 @@ One dataset and one label; two models with fixed settings; delays and refresh in
 simulated; intervals do not include retraining noise or drift; the online store is an in-memory,
 single-process reference. MovieLens records when films were rated, often in one sitting, which
 makes same-time effects unusually strong.
+
+## Data and licence
+
+The code is under the [Apache License 2.0](LICENSE); to cite it, use [CITATION.cff](CITATION.cff).
+
+The licence covers this repository only, not MovieLens-1M. No ratings, users or movies from it are
+committed; `results/` holds aggregate metrics and `data.sha256` holds checksums. The dataset is
+GroupLens's, and the README inside its download sets the terms. In short: research use, no
+redistribution and no commercial use without permission, no implied endorsement, and publications
+must cite F. M. Harper and J. A. Konstan, "The MovieLens Datasets: History and Context", *ACM
+TiiS* 5(4), 2015, [doi:10.1145/2827872](https://doi.org/10.1145/2827872).

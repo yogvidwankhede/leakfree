@@ -15,3 +15,5 @@ jobs:
       - run: python -W error::RuntimeWarning -m unittest discover -s tests -t . -v
       - name: Run the study end to end on synthetic events (MovieLens is not redistributed)
         run: python -m leakfree.experiment --config configs/smoke.json
+      - name: The package builds and imports from outside the checkout
+        run: pip install --no-deps . && cd /tmp && python -c "import leakfree.features"

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leakfree"
+version = "0.1.0"
+description = "Point-in-time features, and how much leakage inflates offline metrics"
+readme = "README.md"
+authors = [{name = "Yogvid Wankhede"}]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "scikit-learn>=1.5"]
+
+[project.urls]
+Repository = "https://github.com/yogvidwankhede/leakfree"
+
+[tool.setuptools]
+packages = ["leakfree"]
