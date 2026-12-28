@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "leakfree: point-in-time features and a study of leakage in offline evaluation"
+authors:
+  - family-names: Wankhede
+    given-names: Yogvid
+version: 0.1.0
+date-released: "2026-12-27"
+license: Apache-2.0
+repository-code: "https://github.com/yogvidwankhede/leakfree"
