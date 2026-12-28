@@ -24,6 +24,16 @@ class ReportTests(unittest.TestCase):
             text = (root / name).read_text()
             self.assertEqual(text, report.render(text, tables), f"{name}: run python -m leakfree.report")
 
+    def test_short_memory_table_compares_both_feature_sets(self):
+        root = Path(__file__).resolve().parent.parent
+        table = report.tables(root / "results")["short_memory"]
+        for folder in (root / "results", root / "results" / "short_memory"):
+            leak = json.loads((folder / "leakage.json").read_text())["results"]["scenarios"]
+            for name in report.PIPELINE:
+                for model in report.MODEL_NAMES:
+                    self.assertIn(f"{leak[name][model]['inflation']:+.4f}", table)
+        self.assertEqual(2 + len(report.PIPELINE) * len(report.MODEL_NAMES), len(table.splitlines()))
+
     def test_committed_figure_matches_committed_results(self):
         root = Path(__file__).resolve().parent.parent
         self.assertEqual((root / report.FIGURE).read_text(), report.figure(root / "results"),

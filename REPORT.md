@@ -103,6 +103,30 @@ that fresh: the store is refreshed once a day, or labels arrive late.
 indistinguishable from zero. With a seven-day delay, boosted trees trained on delayed values are
 no better than the ones trained on instant labels.
 
+Two things follow from how these gaps are simulated. A late label hides the whole event, not only
+its label, so counts, recency and last-n features go stale too. And a window is measured back from
+the request, so one no longer than the gap is empty in production: with late labels `i_count_1d`,
+`u_count_1h` and `u_rate_1h` hold nothing, and with a daily refresh the one-hour windows are empty
+for most of the day. To check that the result is not just those features, the same three scenarios
+were rerun without the window and decay families
+(`configs/sensitivity_short_memory.json`):
+
+<!-- results:short_memory -->
+| Scenario | Model | Inflation, all features | Inflation without them (95% CI) | Cost without them (95% CI) |
+|---|---|---|---|---|
+| `daily_refresh` | Logistic | +0.0283 | +0.0303 [+0.0265, +0.0342] | +0.0034 [+0.0014, +0.0055] |
+| `daily_refresh` | Boosted trees | +0.0353 | +0.0344 [+0.0303, +0.0387] | -0.0006 [-0.0035, +0.0023] |
+| `label_delay_1d` | Logistic | +0.0310 | +0.0331 [+0.0288, +0.0378] | +0.0033 [+0.0007, +0.0058] |
+| `label_delay_1d` | Boosted trees | +0.0381 | +0.0376 [+0.0327, +0.0429] | +0.0008 [-0.0025, +0.0041] |
+| `label_delay_7d` | Logistic | +0.0340 | +0.0366 [+0.0319, +0.0420] | +0.0023 [-0.0009, +0.0055] |
+| `label_delay_7d` | Boosted trees | +0.0424 | +0.0443 [+0.0389, +0.0504] | -0.0063 [-0.0126, -0.0001] |
+<!-- /results:short_memory -->
+
+Inflation is nearly unchanged, within 0.003 of the full feature set. The cost moves more: for
+logistic regression with a daily refresh or a one-day delay it is now above zero, though still
+about a tenth of the inflation.
+For boosted trees with a seven-day delay it is just below zero.
+
 Reading the table:
 
 - `leave_one_out` is perfect offline and at chance in production: within one movie the excluded
@@ -344,7 +368,8 @@ of magnitude.
   in one sitting long after it was watched, so within-session effects are unusually strong.
 - The intervals cover sampling of test users. They are conditional on the fitted models and the
   test period; retraining noise and drift are not in them.
-- Label delay and daily refresh are simulated on a dataset that had neither.
+- Label delay and daily refresh are simulated on a dataset that had neither, and a delayed label
+  hides its whole event.
 - Two model classes with fixed settings; no hyperparameter search.
 - The planted cases and the detector have the same author, so 13 of 14 is a test of the mechanism,
   not an independent estimate of how many real-world leaks it would catch.

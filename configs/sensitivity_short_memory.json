@@ -1,0 +1,8 @@
+{
+  "data": {"name": "movielens"},
+  "jobs": ["leakage"],
+  "scenarios": ["daily_refresh", "label_delay_1d", "label_delay_7d"],
+  "feature_families": ["volume", "rate", "recency", "sequence", "cross"],
+  "out": "results/short_memory",
+  "predictions_dir": "runs/short_memory"
+}
